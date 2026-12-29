@@ -1,0 +1,8 @@
+packages:
+  - "."
+
+# These packages work without their install scripts, so pnpm skips them.
+allowBuilds:
+  "@vercel/speed-insights": false
+  sharp: false
+  unrs-resolver: false
