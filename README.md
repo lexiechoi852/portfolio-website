@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Lexie Choi's portfolio
 
-## Getting Started
+The source of [lexiechoi.com](https://lexiechoi.com), built with Next.js and
+Tailwind CSS and hosted on Vercel.
 
-First, run the development server:
+## Run it locally
+
+You need Node.js 24 and pnpm 11.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Test it
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+Install the test browser once:
 
-## Learn More
+```bash
+pnpm exec playwright install --only-shell chromium
+```
 
-To learn more about Next.js, take a look at the following resources:
+| Command         | What it runs                                            |
+| --------------- | ------------------------------------------------------- |
+| `pnpm test`     | Component tests                                         |
+| `pnpm test:e2e` | Browser tests against a local production build          |
+| `pnpm test-all` | Format, lint, types, component tests, and browser tests |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+To test a deployed site, set `BASE_URL`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+```bash
+BASE_URL=https://lexiechoi.com pnpm test:e2e smoke
+```
 
-## Deploy on Vercel
+## Ship a change
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Create a branch from `main` and open a pull request.
+2. Wait for the **CI** workflow. Vercel also builds a preview, and the
+   **Deploy check** workflow tests it.
+3. Merge the pull request. Vercel deploys `main` to production, and
+   **Deploy check** tests the live site.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+## Roll back a bad deploy
+
+1. In Vercel, open the project and go to **Deployments**.
+2. Find the last production deployment that worked.
+3. Open its menu and select **Instant Rollback**.
+4. Revert the bad commit on `main` in a pull request.
+5. After a rollback, Vercel stops sending new deploys to the live domain.
+   Promote the deployment that has the fix to resume them.
