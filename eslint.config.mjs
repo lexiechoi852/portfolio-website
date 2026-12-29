@@ -80,6 +80,20 @@ const prettierConfig = [
   },
 ];
 
+const testConfig = [
+  {
+    name: "tests/config",
+    files: ["**/*.test.tsx", "e2e/**", "*.config.{ts,mts}"],
+    rules: {
+      // Test tools never ship to visitors, so they stay in devDependencies.
+      "import-x/no-extraneous-dependencies": [
+        "error",
+        { devDependencies: true },
+      ],
+    },
+  },
+];
+
 export default [
   // Ignore .gitignore files/folder in eslint
   includeIgnoreFile(gitignorePath),
@@ -91,4 +105,6 @@ export default [
   ...typescriptConfig,
   // Prettier Config
   ...prettierConfig,
+  // Test Config
+  ...testConfig,
 ];
