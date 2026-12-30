@@ -13,7 +13,7 @@ const Tag = ({ stack, component }: TagProps): JSX.Element => {
       "inline-flex items-center rounded-full bg-blue-200 px-3 py-1 text-sm font-bold uppercase text-blue-700";
     if (c === "projects") {
       className =
-        "inline-flex items-center rounded-full bg-green-200 px-3 py-1 text-sm font-bold uppercase text-green-700";
+        "inline-flex items-center rounded-full bg-green-200 px-3 py-1 text-sm font-bold uppercase text-green-800";
       return className;
     }
     return className;
