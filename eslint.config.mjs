@@ -49,6 +49,16 @@ const nextConfig = [
   ...configs.next.recommended,
   // Strict React Config
   rules.react.strict,
+  {
+    name: "react/config",
+    rules: {
+      // React 19 ignores defaultProps on function components.
+      "react/require-default-props": [
+        "error",
+        { functions: "defaultArguments" },
+      ],
+    },
+  },
 ];
 
 const typescriptConfig = [

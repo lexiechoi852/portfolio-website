@@ -1,8 +1,60 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --card: #ffffff;
+  --tint: #eef1f6;
+  --line: #c9cdd6;
+  --ink: #14171f;
+  --muted: #4b5262;
+  --accent: #1746c7;
+  --accent-hover: #0d2f8c;
+  --on-accent: #ffffff;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #242526;
+  --card: #2e2f31;
+  --tint: #3b3c3f;
+  --line: #4c4d50;
+  --ink: #f1f1ef;
+  --muted: #bcbdbb;
+  --accent: #a3c1ff;
+  --accent-hover: #d3e1ff;
+  --on-accent: #14171f;
+}
+
+@theme inline {
+  --font-sans: var(--font-archivo), Arial, sans-serif;
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-tint: var(--tint);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+}
+
 @layer base {
   /* Tailwind 4 no longer gives buttons the hand cursor. */
   button {
     cursor: pointer;
   }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+/* The wide, heavy lettering shared by the name, headings, and results. */
+@utility font-display {
+  font-weight: 800;
+  font-stretch: 112%;
 }

@@ -8,11 +8,11 @@ import type { JSX } from "react";
 const Home = (): JSX.Element => (
   <div className="container mx-auto flex flex-col p-6">
     <Navbar />
-    <div className="flex flex-col">
+    <main className="flex flex-col">
       <Profile />
       <Experience />
       <Projects />
-    </div>
+    </main>
   </div>
 );
 

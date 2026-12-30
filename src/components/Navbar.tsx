@@ -1,25 +1,25 @@
 import Link from "next/link";
 
-import HamburgerMenu from "./HamburgerMenu";
+import ThemeToggle from "./ThemeToggle";
 
 import type { JSX } from "react";
 
 const Navbar = (): JSX.Element => (
-  <header className="flex h-[10dvh] items-center text-lg font-bold text-gray-700">
-    <Link className="text-2xl" href="/">
+  <header className="flex min-h-[10dvh] flex-wrap items-center justify-between gap-x-3">
+    <Link className="py-2 font-display text-xl sm:text-2xl" href="/">
       Lexie Choi
     </Link>
-    <nav className="ml-auto hidden max-w-[200px] flex-1 justify-between lg:flex">
-      <Link aria-label="experience section" href="#experience">
-        Experience
-      </Link>
-      <Link aria-label="projects section" href="#projects">
-        Projects
-      </Link>
-    </nav>
-    <nav className="flex flex-1 justify-end lg:hidden">
-      <HamburgerMenu />
-    </nav>
+    <div className="flex items-center gap-3 font-semibold sm:gap-7 sm:text-lg">
+      <nav aria-label="Main" className="flex gap-3 sm:gap-7">
+        <Link className="py-2.5 hover:text-accent" href="#experience">
+          Experience
+        </Link>
+        <Link className="py-2.5 hover:text-accent" href="#projects">
+          Projects
+        </Link>
+      </nav>
+      <ThemeToggle />
+    </div>
   </header>
 );
 

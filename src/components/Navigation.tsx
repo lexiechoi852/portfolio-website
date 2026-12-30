@@ -6,33 +6,28 @@ import UpIcon from "./icons/UpIcon";
 import type { JSX } from "react";
 
 interface NavigationProps {
-  href: string;
+  next?: string | null;
+  showTop?: boolean;
 }
 
-const Navigation = ({ href }: NavigationProps): JSX.Element => {
-  const generateClassName = (h: string) => {
-    let className = "absolute bottom-10 right-0 lg:flex flex-col gap-10 hidden";
-    if (h === "#experience") {
-      className = "absolute bottom-20 right-0 lg:flex flex-col gap-10 hidden";
-      return className;
-    }
-    return className;
-  };
+const linkStyle = "flex size-11 items-center justify-center hover:text-accent";
 
-  return (
-    <div className={generateClassName(href)}>
-      {href !== "#experience" && (
-        <Link aria-label="top section" href="#top">
-          <UpIcon />
-        </Link>
-      )}
-      {href !== "#profile" && (
-        <Link aria-label="next section" href={href}>
-          <DownIcon />
-        </Link>
-      )}
-    </div>
-  );
-};
+const Navigation = ({
+  next = null,
+  showTop = false,
+}: NavigationProps): JSX.Element => (
+  <div className="absolute right-0 bottom-6 hidden flex-col gap-3 lg:flex">
+    {showTop ? (
+      <Link aria-label="Back to top" className={linkStyle} href="#top">
+        <UpIcon />
+      </Link>
+    ) : null}
+    {next ? (
+      <Link aria-label="Next section" className={linkStyle} href={next}>
+        <DownIcon />
+      </Link>
+    ) : null}
+  </div>
+);
 
 export default Navigation;

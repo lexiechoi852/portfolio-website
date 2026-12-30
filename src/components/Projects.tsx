@@ -1,8 +1,11 @@
 import Image from "next/image";
 
-import ExternalLinkButton from "./ExternalLinkButton";
+import ButtonLink from "./ButtonLink";
+import ExternalLinkIcon from "./icons/ExternalLinkIcon";
+import GithubIcon from "./icons/GithubIcon";
 import Navigation from "./Navigation";
-import Tag from "./Tag";
+import SectionHeading from "./SectionHeading";
+import TagList from "./TagList";
 
 import type { JSX } from "react";
 
@@ -12,9 +15,10 @@ const projects: Project[] = [
   {
     name: "Easy Trip",
     image: "/easy-trip-screenshot.png",
+    imageAlt: "Easy Trip: a map of Toronto above a list of attractions",
     description:
-      "Trip planning website allow you plan your trip in Toronto. By adding attractions, arranging your schedule using calendar view, users can get an itinerary with travel time estimation and routes information.",
-    // liveSite: "https://easy-trip.lexiechoi.com",
+      "Plan a trip in Toronto. Pick attractions, arrange them on a calendar, and get an itinerary with travel times and routes.",
+    liveSite: "https://easy-trip.lexiechoi.com",
     backendGithubUrl: "https://github.com/lexiechoi852/easy-trip-laravel",
     frontendGithubUrl: "https://github.com/lexiechoi852/easy-trip-next",
     workInProgress: false,
@@ -23,90 +27,88 @@ const projects: Project[] = [
   {
     name: "Mail Me",
     image: "/mail-me-screenshot.png",
+    imageAlt: "Mail Me: a topic menu beside a cartoon mailbox",
     description:
-      "Allows users to write an email to their future self. By answering predefine questions and input email address, an AI generated email will be sent to your email.",
+      "Write to your future self. Answer a few questions and get an AI-generated email in your inbox.",
     // liveSite: "https://mail-me.lexiechoi.com",
     backendGithubUrl: "https://github.com/cantek-international/mail-me-express",
     frontendGithubUrl: "https://github.com/cantek-international/mailme",
     workInProgress: false,
-    stacks: ["Next.js", "TailwindCSS", "Express.js"],
+    stacks: ["Next.js", "Tailwind CSS", "Express.js"],
   },
   {
     name: "Chat App",
     image: "/chat-app-screenshot.png",
-    description:
-      "Real time chat website allow users to have one-on-one chat and group chat. ",
-    // liveSite: "https://chat-app.lexiechoi.com",
+    imageAlt: "Chat App: a contact list beside a conversation",
+    description: "Chat in real time, one to one or in a group.",
+    liveSite: "https://chat-app.lexiechoi.com",
     githubUrl: "https://github.com/lexiechoi852/chat-app",
     workInProgress: false,
     stacks: ["React", "Redux", "Nest.js", "Socket.IO", "Mongoose"],
   },
 ];
+
 const Projects = (): JSX.Element => (
-  <section
-    className="relative flex min-h-[calc(100dvh)] flex-col gap-10 p-[4vh]"
-    id="projects"
-  >
-    <h2 className="mb-2 text-center text-5xl font-bold text-gray-700">
-      Projects
-    </h2>
+  <section className="relative py-18 lg:px-8 lg:pb-24" id="projects">
+    <SectionHeading>Projects</SectionHeading>
     <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 xl:grid-cols-3">
       {projects.map((project) => (
-        <div
+        <article
           key={project.name}
-          className="mx-auto flex h-full max-w-md flex-col rounded-lg border border-gray-200 bg-white shadow-sm"
+          className="mx-auto flex w-full max-w-md flex-col overflow-hidden rounded-xl border border-line bg-card"
         >
           <Image
             priority
-            alt={`Project ${project.name}`}
-            className="rounded-t-lg"
+            alt={project.imageAlt}
+            className="aspect-video w-full border-b border-line object-cover object-top"
             height={450}
             src={project.image}
-            width={450}
+            width={800}
           />
-          <div className="flex h-full flex-col gap-2 px-5 pb-3 pt-5">
+          <div className="flex grow flex-col gap-3 p-5">
             <div className="flex flex-wrap items-end gap-2">
-              <h3 className="text-2xl font-bold tracking-tight text-gray-900">
-                {project.name}
-              </h3>
+              <h3 className="text-2xl font-bold">{project.name}</h3>
               {project.workInProgress ? <span>(Work In Progress)</span> : null}
             </div>
-            <div className="flex flex-wrap gap-2">
-              {project.stacks.map((stack) => (
-                <Tag key={stack} component="projects" stack={stack} />
-              ))}
-            </div>
-            <p className="text-gray-700">{project.description}</p>
-            <div className="flex h-full items-end">
-              <div className="mt-2 flex flex-wrap gap-2">
-                {project.liveSite ? (
-                  <ExternalLinkButton
-                    href={project.liveSite}
-                    name="Live Demo"
-                  />
-                ) : null}
-                {project.frontendGithubUrl ? (
-                  <ExternalLinkButton
-                    href={project.frontendGithubUrl}
-                    name="Frontend"
-                  />
-                ) : null}
-                {project.backendGithubUrl ? (
-                  <ExternalLinkButton
-                    href={project.backendGithubUrl}
-                    name="Backend"
-                  />
-                ) : null}
-                {project.githubUrl ? (
-                  <ExternalLinkButton href={project.githubUrl} name="Code" />
-                ) : null}
-              </div>
+            <TagList tags={project.stacks} />
+            <p>{project.description}</p>
+            <div className="mt-auto flex flex-wrap gap-2 pt-2">
+              {project.liveSite ? (
+                <ButtonLink
+                  primary
+                  href={project.liveSite}
+                  icon={<ExternalLinkIcon />}
+                >
+                  Live demo
+                </ButtonLink>
+              ) : null}
+              {project.frontendGithubUrl ? (
+                <ButtonLink
+                  href={project.frontendGithubUrl}
+                  icon={<GithubIcon />}
+                >
+                  Frontend
+                </ButtonLink>
+              ) : null}
+              {project.backendGithubUrl ? (
+                <ButtonLink
+                  href={project.backendGithubUrl}
+                  icon={<GithubIcon />}
+                >
+                  Backend
+                </ButtonLink>
+              ) : null}
+              {project.githubUrl ? (
+                <ButtonLink href={project.githubUrl} icon={<GithubIcon />}>
+                  Code
+                </ButtonLink>
+              ) : null}
             </div>
           </div>
-        </div>
+        </article>
       ))}
     </div>
-    <Navigation href="#profile" />
+    <Navigation showTop />
   </section>
 );
 
