@@ -1,5 +1,3 @@
-import React from "react";
-
 import type { JSX } from "react";
 
 const UpIcon = (): JSX.Element => (

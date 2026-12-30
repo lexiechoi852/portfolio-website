@@ -1,5 +1,3 @@
-import React from "react";
-
 import Image from "next/image";
 
 import ExternalLinkButton from "./ExternalLinkButton";
@@ -56,7 +54,7 @@ const Projects = (): JSX.Element => (
       {projects.map((project) => (
         <div
           key={project.name}
-          className="mx-auto flex h-full max-w-md flex-col rounded-lg border border-gray-200 bg-white shadow"
+          className="mx-auto flex h-full max-w-md flex-col rounded-lg border border-gray-200 bg-white shadow-sm"
         >
           <Image
             priority

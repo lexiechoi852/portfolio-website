@@ -1,5 +1,3 @@
-import React from "react";
-
 import Link from "next/link";
 
 import ExternalLinkIcon from "./icons/ExternalLinkIcon";
@@ -17,7 +15,7 @@ const ExternalLinkButton = ({
   name,
 }: ExternalLinkButtonProps): JSX.Element => (
   <Link
-    className="mb-2 flex items-center rounded-lg border border-gray-800 bg-transparent px-4 py-2 font-semibold text-gray-800 hover:border-transparent hover:bg-green-700 hover:text-white focus:outline-none focus:ring-4 focus:ring-green-300"
+    className="mb-2 flex items-center rounded-lg border border-gray-800 bg-transparent px-4 py-2 font-semibold text-gray-800 hover:border-transparent hover:bg-green-700 hover:text-white focus:outline-hidden focus:ring-4 focus:ring-green-300"
     href={href}
   >
     {name === "Live Demo" ? <ExternalLinkIcon /> : <GithubIcon />}
