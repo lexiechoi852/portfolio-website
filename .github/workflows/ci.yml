@@ -36,6 +36,10 @@ jobs:
     name: Browser tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # The image includes the browsers. Its version must match @playwright/test.
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
+      options: --user 1001 --ipc=host
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -46,7 +50,6 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps --only-shell chromium webkit
       # Playwright builds and starts the production site before the tests.
       - run: pnpm run test:e2e
       - uses: actions/upload-artifact@v7
