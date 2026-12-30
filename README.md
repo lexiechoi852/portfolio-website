@@ -16,10 +16,10 @@ Then open [http://localhost:3000](http://localhost:3000).
 
 ## Test it
 
-Install the test browser once:
+Install the test browsers once:
 
 ```bash
-pnpm exec playwright install --only-shell chromium
+pnpm exec playwright install --only-shell chromium webkit
 ```
 
 | Command         | What it runs                                            |

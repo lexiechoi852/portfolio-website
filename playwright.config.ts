@@ -15,7 +15,9 @@ export default defineConfig({
   },
   projects: [
     { name: "desktop", use: devices["Desktop Chrome"] },
-    { name: "mobile", use: devices["Pixel 7"] },
+    { name: "android", use: devices["Pixel 7"] },
+    // The iPhone profile runs on WebKit, the engine behind Safari.
+    { name: "iphone", use: devices["iPhone 15"] },
   ],
   webServer: deployedUrl
     ? undefined

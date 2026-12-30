@@ -46,7 +46,7 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps --only-shell chromium
+      - run: pnpm exec playwright install --with-deps --only-shell chromium webkit
       # Playwright builds and starts the production site before the tests.
       - run: pnpm run test:e2e
       - uses: actions/upload-artifact@v7
