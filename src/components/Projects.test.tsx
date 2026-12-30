@@ -15,7 +15,7 @@ describe("Projects", () => {
     expect(names).toEqual(["Easy Trip", "Mail Me", "Chat App"]);
   });
 
-  it("links each project to its own source code", () => {
+  it("links each project to its own demo and source code", () => {
     render(<Projects />);
 
     const hrefs = (name: string) =>
@@ -31,5 +31,9 @@ describe("Projects", () => {
       `${github}/cantek-international/mail-me-express`,
     ]);
     expect(hrefs("Code")).toEqual([`${github}/lexiechoi852/chat-app`]);
+    expect(hrefs("Live demo")).toEqual([
+      "https://easy-trip.lexiechoi.com",
+      "https://chat-app.lexiechoi.com",
+    ]);
   });
 });

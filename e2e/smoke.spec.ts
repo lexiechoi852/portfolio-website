@@ -27,14 +27,11 @@ test("every image loads", async ({ page }) => {
     .toEqual([]);
 });
 
-test("the menu takes the visitor to Projects", async ({ page, isMobile }) => {
+test("the menu takes the visitor to Projects", async ({ page }) => {
   await page.goto("/");
   const heading = page.getByRole("heading", { level: 2, name: "Projects" });
   await expect(heading).not.toBeInViewport();
 
-  if (isMobile) {
-    await page.getByRole("button", { name: "hamburger menu" }).click();
-  }
   await page.getByRole("navigation").getByText("Projects").click();
 
   await expect(heading).toBeInViewport();

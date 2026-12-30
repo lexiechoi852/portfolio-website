@@ -1,5 +1,6 @@
 import Navigation from "./Navigation";
-import Tag from "./Tag";
+import SectionHeading from "./SectionHeading";
+import TagList from "./TagList";
 
 import type { JSX } from "react";
 
@@ -7,50 +8,64 @@ const experiences = [
   {
     title: "Senior Programmer",
     companyName: "Ricacorp Properties Limited",
-    duration: "Jan 2022 - Feb 2023",
-    description:
-      "I significantly improved website performance, resulting in a 50% increase in the desktop PageSpeed score and doubling the mobile PageSpeed score. Additionally, I achieved substantial monthly cost savings of US $5000 through the optimization of Google Maps APIs. I successfully launched a website and service by leveraging Azure services, including Azure Functions, Azure App Service, and Azure DevOps. Throughout these projects, I collaborated closely with business analysts, ensuring efficient project execution and the timely delivery of products even under demanding timelines.",
-    stacks: ["Azure", "TypeScript", "SEO", "Performance Optimization"],
+    duration: "Jan 2022 to Feb 2023",
+    topResult:
+      "Raised the desktop PageSpeed score by 50% and cut Google Maps costs by US$5,000 a month.",
+    highlights: [
+      "Doubled the mobile PageSpeed score.",
+      "Launched a website and service on Azure Functions, App Service and Azure DevOps.",
+      "Worked with business analysts to deliver on tight timelines.",
+    ],
+    stacks: ["Azure", "TypeScript", "SEO", "Performance"],
   },
   {
     title: "Web Developer",
     companyName: "Ricacorp Properties Limited",
-    duration: "Oct 2020 - Dec 2021",
-    description:
-      "I have a proven track record of developing and deploying more than 10 scalable websites using Angular and TypeScript, with a focus on optimizing performance through server-side rendering techniques. Simultaneously, I've maintained numerous custom WordPress plugins to ensure seamless user experiences and optimal functionality. My expertise extends to designing and building robust RESTful APIs, employing Node.js, Express.js, and Nest.js to facilitate efficient and reliable communication between applications. I've also played a crucial role in enhancing search engine visibility by implementing an automated sitemap generation mechanism, resulting in improved search rankings and online visibility. Furthermore, I've collaborated closely with designers to seamlessly integrate responsive designs, placing a strong emphasis on delivering an exceptional user experience.",
-    stacks: ["Angular", "WorkPress", "SCSS", "Nest.js"],
+    duration: "Oct 2020 to Dec 2021",
+    topResult:
+      "Built and launched more than 10 websites with Angular and TypeScript.",
+    highlights: [
+      "Used server-side rendering to improve performance.",
+      "Designed REST APIs with Node.js, Express.js and Nest.js.",
+      "Automated sitemap generation to improve search rankings.",
+      "Maintained custom WordPress plugins.",
+    ],
+    stacks: ["Angular", "WordPress", "SCSS", "Nest.js"],
   },
 ];
+
 const Experience = (): JSX.Element => (
-  <section className="relative min-h-[calc(100dvh)] p-[4vh]" id="experience">
-    <h2 className="mb-4 text-center text-5xl font-bold text-gray-700">
-      Experience
-    </h2>
-    <div className="flex flex-col items-center justify-center gap-20">
+  <section className="relative py-18 lg:px-8 lg:pb-24" id="experience">
+    <SectionHeading>Experience</SectionHeading>
+    <div className="flex flex-col gap-16">
       {experiences.map((experience) => (
-        <div
+        <article
           key={experience.title}
-          className="flex w-full flex-col lg:flex-row"
+          className="flex flex-col gap-x-10 gap-y-1.5 lg:flex-row"
         >
-          <div className="min-w-[150px]">{experience.duration}</div>
-          <div className="flex flex-col lg:ml-20">
-            <h3 className="text-2xl font-bold text-gray-800">
-              {experience.title}
-            </h3>
-            <div className="text-xl font-semibold text-gray-800">
+          <div className="shrink-0 pt-1 font-semibold text-muted lg:w-48">
+            {experience.duration}
+          </div>
+          <div>
+            <h3 className="text-2xl font-bold">{experience.title}</h3>
+            <div className="font-semibold text-muted">
               {experience.companyName}
             </div>
-            <p className="mt-2 text-gray-800">{experience.description}</p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {experience.stacks.map((stack) => (
-                <Tag key={stack} component="experience" stack={stack} />
+            <p className="mt-3 max-w-2xl text-xl leading-snug font-bold text-accent">
+              {experience.topResult}
+            </p>
+            <ul className="mt-2.5 mb-4 max-w-3xl list-disc pl-5">
+              {experience.highlights.map((highlight) => (
+                <li key={highlight}>{highlight}</li>
               ))}
-            </div>
+            </ul>
+            <TagList tags={experience.stacks} />
           </div>
-        </div>
+        </article>
       ))}
     </div>
-    <Navigation href="#projects" />
+    <Navigation showTop next="#projects" />
   </section>
 );
+
 export default Experience;
