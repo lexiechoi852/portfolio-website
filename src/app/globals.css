@@ -1,3 +1,8 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@layer base {
+  /* Tailwind 4 no longer gives buttons the hand cursor. */
+  button {
+    cursor: pointer;
+  }
+}
