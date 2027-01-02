@@ -41,7 +41,7 @@ const projects: Project[] = [
     image: "/chat-app-screenshot.png",
     imageAlt: "Chat App: a contact list beside a conversation",
     description: "Chat in real time, one to one or in a group.",
-    liveSite: "https://chat-app.lexiechoi.com",
+    // liveSite: "https://chat-app.lexiechoi.com",
     githubUrl: "https://github.com/lexiechoi852/chat-app",
     workInProgress: false,
     stacks: ["React", "Redux", "Nest.js", "Socket.IO", "Mongoose"],

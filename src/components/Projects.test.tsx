@@ -31,9 +31,6 @@ describe("Projects", () => {
       `${github}/cantek-international/mail-me-express`,
     ]);
     expect(hrefs("Code")).toEqual([`${github}/lexiechoi852/chat-app`]);
-    expect(hrefs("Live demo")).toEqual([
-      "https://easy-trip.lexiechoi.com",
-      "https://chat-app.lexiechoi.com",
-    ]);
+    expect(hrefs("Live demo")).toEqual(["https://easy-trip.lexiechoi.com"]);
   });
 });
