@@ -6,6 +6,29 @@ import type { JSX } from "react";
 
 const experiences = [
   {
+    title: "Junior Web Developer",
+    companyName: "Kenilworth Media Inc.",
+    duration: "Apr 2026 to present",
+    topResult:
+      "Build responsive HTML email newsletters that work across email clients, including Outlook, and run the campaigns in Omeda.",
+    highlights: [
+      "Handle audience segments, automated workflows, testing and scheduling in Omeda.",
+      "Build desktop apps with Tauri, Rust and Svelte to automate repetitive work, including an image resizer and a QR code scanner.",
+      "Maintain and improve WordPress websites with PHP, JavaScript, HTML and CSS.",
+      "Use ChatGPT and Claude to support debugging, code review, testing and documentation.",
+    ],
+    stacks: [
+      "HTML email",
+      "Omeda",
+      "WordPress",
+      "PHP",
+      "Tauri",
+      "Rust",
+      "Svelte",
+      "TypeScript",
+    ],
+  },
+  {
     title: "Senior Programmer",
     companyName: "Ricacorp Properties Limited",
     duration: "Jan 2022 to Feb 2023",
