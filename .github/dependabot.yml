@@ -1,0 +1,35 @@
+version: 2
+
+updates:
+  - package-ecosystem: npm # Also covers pnpm.
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      routine:
+        update-types: [minor, patch]
+      # React's packages must move to a new major version together.
+      react:
+        patterns: [react, react-dom, "@types/react", "@types/react-dom"]
+        update-types: [major]
+    ignore:
+      # Held back until the lint setup supports newer versions.
+      - dependency-name: typescript
+        versions: [">=6.1"]
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@eslint/js"
+        update-types: ["version-update:semver-major"]
+      # Matches the Node version in the workflows.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # Must match the container image in ci.yml and deploy-check.yml.
+      - dependency-name: "@playwright/test"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
