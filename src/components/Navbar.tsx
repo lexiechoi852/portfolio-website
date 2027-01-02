@@ -11,10 +11,10 @@ const Navbar = (): JSX.Element => (
     </Link>
     <div className="flex items-center gap-3 font-semibold sm:gap-7 sm:text-lg">
       <nav aria-label="Main" className="flex gap-3 sm:gap-7">
-        <Link className="py-2.5 hover:text-accent" href="#experience">
+        <Link className="py-2.5 hover:text-accent" href="/#experience">
           Experience
         </Link>
-        <Link className="py-2.5 hover:text-accent" href="#projects">
+        <Link className="py-2.5 hover:text-accent" href="/#projects">
           Projects
         </Link>
       </nav>

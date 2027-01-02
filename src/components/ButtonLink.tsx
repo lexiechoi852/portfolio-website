@@ -3,14 +3,14 @@ import type { JSX, ReactNode } from "react";
 interface ButtonLinkProps {
   children: string;
   href: string;
-  icon: ReactNode;
+  icon?: ReactNode;
   primary?: boolean;
 }
 
 const ButtonLink = ({
   children,
   href,
-  icon,
+  icon = null,
   primary = false,
 }: ButtonLinkProps): JSX.Element => (
   <a
