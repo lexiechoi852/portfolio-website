@@ -16,8 +16,12 @@ const archivo = Archivo({
 });
 
 export const metadata: Metadata = {
-  title: "Lexie Choi | Software Engineer",
-  description: "Welcome to Lexie Choi's developer portfolio!",
+  metadataBase: new URL("https://lexiechoi.com"),
+  title: "Lexie Choi | Full Stack Developer",
+  description:
+    "Lexie Choi is a full stack developer who builds fast websites and web apps with TypeScript, React, Angular and Node.js.",
+  openGraph: { siteName: "Lexie Choi", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 // Runs before the first paint, so the page never flashes the wrong theme.
@@ -39,6 +43,7 @@ const RootLayout = ({ children }: { children: ReactNode }): JSX.Element => (
   <html
     suppressHydrationWarning
     className={`${archivo.variable} motion-safe:scroll-smooth`}
+    data-scroll-behavior="smooth"
     lang="en"
   >
     {process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS ? (
